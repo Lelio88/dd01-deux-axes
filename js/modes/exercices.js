@@ -39,7 +39,7 @@
     const stage = h('section', { class: 'stage' });
     append(view, [head(g.title, g.lead, { href: '#exercices', label: 'Exercices' }), step, stage]);
     const end = () => {
-      S.update((s) => { const old = s.ex[g.id]; if (!old || score / items.length >= old[0] / old[1]) s.ex[g.id] = [score, items.length]; });
+      S.update((s) => { const old = s.ex[g.id]; if (!old || score / items.length >= old[0] / old[1]) s.ex[g.id] = [score, items.length]; s.camp = { ...s.camp, essai: { id: g.id, note: Math.max(score / items.length, s.camp.essai && s.camp.essai.id === g.id ? s.camp.essai.note : 0) } }; });
       step.textContent = 'Série terminée';
       const again = h('button', { type: 'button', class: 'btn btn-main', onclick: () => DD.app.route() }, 'Nouvelle série');
       stage.replaceChildren(h('p', { class: 'statement' }, plural(score, 'bonne réponse', 'bonnes réponses') + ' sur ' + items.length + '.'), h('div', { class: 'actions' }, again, g.ch ? h('a', { class: 'btn', href: '#cours--' + g.ch }, 'Relire le chapitre') : null, h('a', { class: 'btn', href: '#exercices' }, 'Autre exercice')));

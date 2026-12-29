@@ -121,7 +121,7 @@
       const t = score(d);
       d.wids.forEach((id, i) => S.grade(id, d.ticks[i]));
       S.update((s) => { s.draft = null; s.exams = [...s.exams, { date: Date.now(), format: d.format, note: t.note }]; });
-      root.location.hash = '#accueil';
+      root.location.hash = S.state.camp.sujet ? '#campagne--assemblee' : '#accueil';
     };
     append(view, [head('Correction', d.wids.length ? "Relis tes réponses, coche ce qu'elles contiennent, puis enregistre ta note." : null), live,
       d.wids.length ? h('section', null, h('h2', null, 'Questions rédigées'), d.wids.map((id, i) => {

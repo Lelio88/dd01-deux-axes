@@ -10,7 +10,7 @@
 .jauge.j-finances { --c-jauge: #a9adff; }
 :is(.affiche, .banniere) h1, :is(.affiche, .banniere) h2 { letter-spacing: -0.03em; }
 .banniere { min-height: 21rem; align-items: center; }
-.chemin { --amp: min(30rem, 52%); }
+.chemin { --amp: min(30rem, 52%); margin-top: 2.1rem; }
 .sentier path { stroke-linecap: round; stroke-linejoin: round; }
 .sentier .t1 { stroke: var(--eau); stroke-width: 34; }
 .sentier .t2 { stroke: #d8f1f5; stroke-width: 3; stroke-dasharray: 26 40; opacity: 0.8; }

@@ -11,7 +11,7 @@
   const DD = (root.DD01 = root.DD01 || {});
   const duel = (id, acte, ch, titre, but, decor, intro, outro, prix, plus) => ({ id, acte, ch: [].concat(ch), type: 'duel', titre, but, decor, intro, outro, prix, n: 8, ...plus });
   const labo = (exo, acte, titre, but, decor, intro, outro, prix) => ({ id: 'x-' + exo, acte, type: 'atelier', route: '#exercices--' + exo, titre, but, decor, intro, outro, prix, besoin: 0.7,
-    objectif: 'une série avec au moins 70 % de réussite.', score: (s) => { const e = s.ex[exo]; return e ? e[0] / e[1] : 0; } });
+    objectif: 'une série avec au moins 70 % de réussite.', debut: (s) => { s.camp = { ...s.camp, essai: null }; }, score: (s) => (s.camp.essai && s.camp.essai.id === exo ? s.camp.essai.note : 0) });
   const ecrit = (id, acte, titre, but, decor, intro, outro, prix) => ({ id: 'e-' + id, acte, type: 'atelier', route: '#rediger--' + id, titre, but, decor, intro, outro, prix, besoin: 0.6,
     objectif: 'une réponse rédigée qui contient au moins 60 % des points attendus.', score: (s) => (s.w[id] || {}).ratio || 0 });
   const boss = (id, acte, ch, titre, but, intro, outro, prix) => duel(id, acte, ch, titre, but, 'conseil', intro, outro, prix, { chrono: true, n: 14 });
@@ -189,7 +189,7 @@
         ['La loutre', "Trois niveaux : améliorer les **pratiques**, transformer les **produits**, transformer le **modèle économique**."]),
       labo('transformation', 'depasser', 'Les trois étages', 'Exercice : niveaux de transformation', 'usine',
         [['castel', "Dernier tri avant l'assemblée : parmi nos projets, lesquels changent vraiment le modèle ?"]],
-        [['castel', "Quatre projets sur dix touchent au modèle. L'an dernier, c'était zéro."]],
+        [['castel', "Trois projets sur dix touchent au modèle. L'an dernier, c'était zéro."]],
         ["L'escalier", "Louer, réparer, mutualiser : **le revenu ne vient plus de la vente** d'un objet neuf. C'est le niveau 3."]),
       ecrit('sout-question', 'depasser', 'Le discours', 'Rédiger : une entreprise plus responsable est-elle soutenable ?', 'bureau',
         [['castel', "Demain, à la tribune, on vous posera une seule vraie question : une entreprise plus responsable est-elle soutenable ? Écrivez votre réponse ce soir."]],
@@ -199,7 +199,7 @@
         [['vernis', "Je me présente au poste de directeur de la durabilité. Votre poste, en mieux. Débattons, là, maintenant, devant tout le monde."], ['odile', "Allez-y. Je suis au premier rang, avec mes bottes."]],
         [['vernis', "D'accord. D'accord ! Je crois que… j'aimerais apprendre. Vous prenez des stagiaires ?"], ['samia', "Il commencera par l'atelier trois. De nuit."]],
         ['Le vernis écaillé', "Saison gagnée : **reporting et soutenabilité**."]),
-      { id: 'assemblee', acte: 'depasser', type: 'lien', route: '#sujet', titre: "L'assemblée générale", but: 'Un sujet blanc complet', decor: 'assemblee', besoin: 0.5, objectif: 'au moins 10 sur 20 à un sujet blanc.',
+      { id: 'assemblee', acte: 'depasser', type: 'lien', route: '#sujet', seuils: [0.65, 0.8], gain: 250, titre: "L'assemblée générale", but: 'Un sujet blanc complet', decor: 'assemblee', besoin: 0.5, objectif: 'au moins 10 sur 20 à un sujet blanc.',
         score: (s) => Math.max(0, ...s.exams.map((e) => e.note / 20)), consigne: "Choisis un format, rends ta copie, note-la honnêtement avec la grille, puis reviens ici.", bouton: 'Monter à la tribune',
         intro: [['castel', "La salle est pleine. Ils ont lu le rapport, ils ont vu la rivière, ils ont des questions. C'est votre moment."], ['ravel', "J'ai les deux colonnes sous les yeux. Pour une fois, je regarde les deux."]],
         outro: [['castel', "Le vote est terminé. Quoi que disent les chiffres ce soir, cette maison ne se regardera plus jamais sur un seul axe."], ['odile', "Venez pêcher dimanche. L'eau est froide, mais elle est claire."]],

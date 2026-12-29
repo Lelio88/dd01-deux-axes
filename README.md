@@ -28,6 +28,8 @@ Les répliques sont doublées. Après avoir modifié l'histoire (`js/data/campag
 node tools/gen-voix.mjs
 ```
 
+Un mot mal prononcé se corrige dans `_lexique` (`tools/voix.json`) : la graphie part à la synthèse, le texte affiché ne change pas.
+
 ## Tests
 
 ```sh
