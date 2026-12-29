@@ -35,3 +35,18 @@ test('chaque personnage a de quoi changer d\'humeur', () => {
     ['yeux', 'bouche', 'sourire', 'grimace'].forEach((c) => assert.ok(svg.includes('class="' + c), id + ' : ' + c));
   });
 });
+
+test('les six fins de l\'histoire sont toutes atteignables, et la meilleure demande de vrais choix', () => {
+  const P = globalThis.DD01.partie;
+  const decisions = C.missions.filter((m) => [...m.intro, ...m.outro].some((b) => b.options));
+  const compte = {};
+  const total = 3 ** decisions.length;
+  for (let n = 0; n < total; n++) {
+    const choix = Object.fromEntries(decisions.map((m, k) => [m.id, Math.floor(n / 3 ** k) % 3]));
+    const b = { impact: 0, finances: 0, ...P.bilan(C.missions, choix) };
+    const fin = X.monde.fins.find((f) => f.si(b, choix));
+    compte[fin.id] = (compte[fin.id] || 0) + 1;
+  }
+  X.monde.fins.forEach((f) => assert.ok(compte[f.id] > total * 0.01, f.id + ' : ' + compte[f.id] + ' sur ' + total));
+  assert.ok(compte.modele < total * 0.3, 'la meilleure fin ne tombe pas au hasard');
+});

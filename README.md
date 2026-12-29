@@ -12,7 +12,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer. La progressi
 
 ## Utilisation
 
-- **Campagne** : « Les Papeteries du Val », 31 missions scénarisées et doublées. Des épreuves de cours, et des décisions qui pèsent sur l'impact et les finances jusqu'à l'une des trois fins
+- **Campagne** : « Les Papeteries du Val », 31 missions scénarisées et doublées. Des questions, des défis, et des décisions dont l'histoire se souvient, jusqu'à l'une des six fins
 - **Cours** : 14 chapitres
 - **Questions** : 156 questions fermées, avec répétition espacée
 - **Rédiger** : 28 questions de cours et 7 cas, avec grille et réponse modèle
@@ -29,6 +29,8 @@ node tools/gen-voix.mjs
 ```
 
 Un mot mal prononcé se corrige dans `_lexique` (`tools/voix.json`) : la graphie part à la synthèse, le texte affiché ne change pas.
+
+Les défis (ligne fautive, étapes à remettre dans l'ordre, tri, matrice) sont dans `js/data/defis.js`, deux par chapitre ; leurs règles sont décrites en tête de `js/engines/defis.js`.
 
 ## Tests
 

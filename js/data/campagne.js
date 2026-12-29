@@ -4,7 +4,8 @@
  * L'élève prend la responsabilité RSE d'une papeterie au bord d'une rivière, un an avant
  * l'assemblée générale. Réplique : ['qui', 'texte'] ; décision : { question, options } dont
  * chaque option porte un effet `fx` sur les deux matérialités et une réplique qui l'explique.
- * Le cumul des décisions change la fin. Après modification : `node tools/gen-voix.mjs`.
+ * Rappel d'une décision, plus loin : { selon: mission, dit: [une réplique par option] }. Le cumul des
+ * décisions change le départ des épreuves et la fin de l'histoire. Après modification : `node tools/gen-voix.mjs`.
  */
 (function (root) {
   'use strict';
@@ -73,7 +74,8 @@
         [['samia', "Des lignes directrices, sans certificat. Je le savais ! L'une aide à bien se conduire, l'autre à rendre compte."]],
         ['Les deux boussoles', "**ISO 26000** : lignes directrices, 7 questions centrales, **non certifiable**. **GRI** : normes pour **rendre compte**."]),
       boss('b-comprendre', 'comprendre', ['dd', 'rse', 'cadre', 'europe', 'normes'], 'La conférence de Vernis', "Face-à-face sur tout l'automne, chronométré",
-        [['vernis', "Mesdames, messieurs, la RSE, c'est avant tout un storytelling. Vous n'êtes pas d'accord ? Venez donc le dire au micro. Vous avez une minute."], ['castel', "Une erreur te coûtera sur l'un des deux axes. Garde-les en équilibre."]],
+        [['vernis', "Mesdames, messieurs, la RSE, c'est avant tout un storytelling. Vous n'êtes pas d'accord ? Venez donc le dire au micro. Vous avez une minute."], ['castel', "Une erreur te coûtera sur l'un des deux axes. Garde-les en équilibre."],
+          { selon: 'rse', dit: [['odile', "Vos dix arbres, j'en ai compté quatre de morts. Je vous écoute, moi aussi."], ['vernis', "Vous avez refusé mon slogan. Je ne l'ai pas pris personnellement. Enfin, si."], ['samia', "Les arbres sont plantés. À l'atelier, on attend toujours la suite."]] }],
         [['vernis', "Vous avez… lu les textes ? Tous ? D'habitude, personne ne lit les textes."], ['castel', "L'automne est derrière nous. Je vous nomme au comité de direction."]],
         ["Feuille d'automne", "Saison gagnée : **développement durable, RSE, droit, Europe, normes**."]),
 
@@ -86,7 +88,8 @@
         [['odile', "On ne m'avait jamais demandé mon avis. Quarante ans. Vous vous rendez compte ?"]],
         ['Le plan de table', "**Actionnariale** : agence, Jensen et Meckling, 1976. **Partenariale** : parties prenantes, Freeman, 1984."]),
       labo('mendelow', 'decider', 'Pouvoir et intérêt', 'Exercice : la matrice de Mendelow', 'conseil',
-        [['castel', "Nous ne pouvons pas réunir tout le monde chaque semaine. Placez chaque acteur sur la matrice : pouvoir d'un côté, intérêt de l'autre."]],
+        [{ selon: 'gouvernance', dit: [['castel', "Le fonds a déjà appelé deux fois ce matin. Il se croit seul à la table."], ['castel', "Le comité des parties prenantes se réunit jeudi. Reste à savoir qui y inviter."], ['castel', "Sans le fonds, c'est la banque qui nous regarde de près. Ne l'oubliez pas."]] },
+          ['castel', "Nous ne pouvons pas réunir tout le monde chaque semaine. Placez chaque acteur sur la matrice : pouvoir d'un côté, intérêt de l'autre."]],
         [['castel', "Parfait. Je sais qui appeler ce soir, et qui tenir informé."]],
         ['La matrice de Mendelow', "Pouvoir fort et intérêt fort : **gérer étroitement**. Fort et faible : **satisfaire**. Faible et fort : **tenir informé**."]),
       labo('mitchell', 'decider', 'Les sans-voix', 'Exercice : pouvoir, légitimité, urgence', 'riviere',
@@ -102,7 +105,8 @@
         [['castel', "La RSE n'est plus à côté de la stratégie. Elle vient d'y entrer, et elle a pris une chaise."]],
         ["L'arbitrage", "RSE **périphérique** : à côté de l'activité. RSE **intégrée** : elle change les **choix fondamentaux**."]),
       labo('logique', 'decider', "L'hiver des pannes", 'Exercice : performance ou robustesse', 'usine',
-        [['samia', "Le fournisseur de pâte a fait faillite, et il était seul. Stock : trois jours. On fait quoi le quatrième ?"]],
+        [['samia', "Le fournisseur de pâte a fait faillite, et il était seul. Stock : trois jours. On fait quoi le quatrième ?"],
+          { selon: 'strategie', dit: [['samia', "Et avec le contrat des gobelets, les machines tournent à plein. On n'a pas une heure de marge."], ['samia', "Au moins, la ligne de papier recyclé accepte une autre matière. C'est notre seule marge."], ['samia', "Et le contrat des gobelets court encore dix mois. On n'a pas le droit de s'arrêter."]] }],
         [['samia', "Un second fournisseur et un vrai stock. Ça coûte un peu tous les jours, et ça sauve le jour où tout casse."]],
         ['Le stock de sécurité', "**Robustesse** (Hamant) : des marges, de la redondance, de la polyvalence, pour rester stable malgré les fluctuations."]),
       duel('management', 'decider', 'management', "L'affiche dans l'atelier", 'Faire passer dans les pratiques', 'usine',
@@ -127,7 +131,8 @@
         [['odile', "Situation, problème, acteurs, action. Un enjeu, ce n'est pas un fait : c'est quelqu'un qui s'en empare. Moi, par exemple."]],
         ['Le carnet mouillé', "Comprendre, **périmètre et méthode**, évaluer, **identifier** les enjeux, **hiérarchiser**."]),
       duel('materialite', 'agir', 'materialite', 'Les deux axes', 'La double matérialité', 'conseil',
-        [['ravel', "Vingt-six enjeux. On ne peut pas tout traiter. Je propose de garder ceux qui touchent mes comptes."], ['samia', "Et la main de Karim, l'an dernier, elle touchait vos comptes ?"],
+        [{ selon: 'diagnostic', dit: [['castel', "Votre diagnostic s'arrêtait à la grille de l'usine. Odile nous a envoyé ses propres relevés : il a fallu tout reprendre."], ['castel', "Vos relevés en amont et en aval ont tout changé. La moitié de ces enjeux vient de là."], ['castel', "Onze réponses à un questionnaire. Il a fallu refaire le tour des ateliers à pied."]] },
+          ['ravel', "Vingt-six enjeux. On ne peut pas tout traiter. Je propose de garder ceux qui touchent mes comptes."], ['samia', "Et la main de Karim, l'an dernier, elle touchait vos comptes ?"],
           { question: 'Quels enjeux gardes-tu ?', options: [
             o('Ceux qui touchent les comptes', -2, 1, 'samia', "Alors l'accident de Karim n'existe pas dans votre matrice. Il existe dans la nôtre."),
             o("Ceux qui franchissent le seuil sur l'un au moins des deux axes", 2, 0, 'castel', "L'impact d'un côté, les finances de l'autre, et un seul suffit. C'est la règle, et elle est juste."),
@@ -139,7 +144,8 @@
         [['castel', "L'eau, la sécurité, l'origine du bois. Trois combats. Je peux tenir trois combats."]],
         ['Les trois combats', "Le **seuil** est fixé par l'entreprise : c'est un choix, il doit être **justifié et publié**."]),
       duel('plan', 'agir', 'plan', 'Sur le papier', "Le plan d'action", 'bureau',
-        [['vernis', "Objectif : « être plus vert ». Court, fort, mémorable."], ['ravel', "De combien ? Pour quand ? Avec quel argent ? Et qui signe ?"]],
+        [{ selon: 'materialite', dit: [['samia', "Karim est passé. Il a demandé pourquoi son accident n'était pas dans la liste. Je l'ai ajouté moi-même."], ['castel', "L'eau, la sécurité, l'origine du bois. Trois enjeux, choisis avec une règle. Je peux les défendre."], ['ravel', "Il a fallu trois réunions pour passer de vingt-six priorités à trois. Ne recommencez jamais."]] },
+          ['vernis', "Objectif : « être plus vert ». Court, fort, mémorable."], ['ravel', "De combien ? Pour quand ? Avec quel argent ? Et qui signe ?"]],
         [['ravel', "Moins trente pour cent d'eau prélevée d'ici trois ans, avec un nom en face. Ça, je peux le financer."]],
         ["Le plan d'eau", "Objectif **SMART**, actions **QQOQCP**, indicateurs de **suivi** et d'**impact**, échéances et pilotage."]),
       labo('smart', 'agir', 'Le critère manquant', 'Exercice : objectifs SMART', 'bureau',
@@ -159,12 +165,14 @@
         [['samia', "Ce n'est plus votre démarche. C'est la nôtre. Vous pouvez être tranquille."]],
         ['La barre', "Le ou la responsable RSE **coordonne, conseille, anime, alerte, accompagne**, mais n'est **pas responsable de toute la RSE**."]),
       boss('b-agir', 'agir', ['diagnostic', 'materialite', 'plan', 'pilotage'], "L'audit surprise", "Face-à-face sur tout le printemps, chronométré",
-        [['vernis', "Surprise ! Le client a demandé un audit, et devinez qui le présente ? Attention : une grille, des preuves, et une horloge."], ['ravel', "Un audit n'est pas un diagnostic. Souvenez-vous de ça, déjà."]],
+        [['vernis', "Surprise ! Le client a demandé un audit, et devinez qui le présente ? Attention : une grille, des preuves, et une horloge."], ['ravel', "Un audit n'est pas un diagnostic. Souvenez-vous de ça, déjà."],
+          { selon: 'europe', dit: [['ravel', "C'est le client qui était parti. Il revient voir. Ne le décevez pas une seconde fois."], ['castel', "C'est le client à qui vous aviez tout dit, même ce qui manquait. Il s'en souvient."], ['ravel', "C'est le client aux beaux chiffres. Il a fini par trouver l'atelier trois."]] }],
         [['castel', "Pas une non-conformité. L'eau baisse de onze pour cent déjà. Le printemps est à vous."]],
         ['Bourgeon de printemps', "Saison gagnée : **diagnostic, matérialité, plan, pilotage**."]),
 
       duel('reporting', 'depasser', 'reporting', 'Ce que le rapport tait', 'Le reporting', 'bureau',
-        [['vernis', "J'ai préparé le rapport. J'ai juste retiré la page sur l'accident et celle sur les rejets d'avril. Ça cassait le rythme."],
+        [{ selon: 'pilotage', dit: [['samia', "Vous avez tout porté sans personne. Résultat : personne d'autre ne sait où sont les chiffres."], ['samia', "Chaque service a envoyé ses chiffres, même les mauvais. Ça, c'est grâce aux référents."], ['samia', "Les tapis de souris sont partout. Les chiffres, nulle part. J'ai dû les relever à la main."]] },
+          ['vernis', "J'ai préparé le rapport. J'ai juste retiré la page sur l'accident et celle sur les rejets d'avril. Ça cassait le rythme."],
           { question: 'Que fais-tu des deux pages retirées ?', options: [
             o('Les laisser dehors : ce sont des détails', -2, 1, 'odile', "Les rejets d'avril, je les ai filmés. Vous préférez qu'on l'apprenne par vous, ou par moi ?"),
             o('Les remettre, avec les mesures prises depuis', 2, 0, 'castel', "C'est moins joli, et c'est la première fois qu'on nous croit."),
@@ -196,13 +204,15 @@
         [['castel', "« Pas nécessairement. » Commencer par là, devant des actionnaires. Vous avez du cran."]],
         ['Le discours', "« **Moins insoutenable** » n'est pas « soutenable » : la planète réagit aux impacts **absolus**."]),
       boss('b-depasser', 'depasser', ['reporting', 'soutenabilite', 'materialite', 'strategie'], 'Le dernier vernis', "Face-à-face final avec Enzo, chronométré",
-        [['vernis', "Je me présente au poste de directeur de la durabilité. Votre poste, en mieux. Débattons, là, maintenant, devant tout le monde."], ['odile', "Allez-y. Je suis au premier rang, avec mes bottes."]],
+        [['vernis', "Je me présente au poste de directeur de la durabilité. Votre poste, en mieux. Débattons, là, maintenant, devant tout le monde."], ['odile', "Allez-y. Je suis au premier rang, avec mes bottes."],
+          { selon: 'reporting', dit: [['odile', "Et j'ai apporté mon film. Celui d'avril."], ['samia', "L'atelier est venu au complet. Ils ont tous lu le rapport, les deux pages comprises."], ['samia', "Karim est au deuxième rang. Il a surligné la page cent douze."]] }],
         [['vernis', "D'accord. D'accord ! Je crois que… j'aimerais apprendre. Vous prenez des stagiaires ?"], ['samia', "Il commencera par l'atelier trois. De nuit."]],
         ['Le vernis écaillé', "Saison gagnée : **reporting et soutenabilité**."]),
       { id: 'assemblee', acte: 'depasser', type: 'lien', route: '#sujet', seuils: [0.65, 0.8], gain: 250, titre: "L'assemblée générale", but: 'Un sujet blanc complet', decor: 'assemblee', besoin: 0.5, objectif: 'au moins 10 sur 20 à un sujet blanc.',
         score: (s) => Math.max(0, ...s.exams.map((e) => e.note / 20)), consigne: "Choisis un format, rends ta copie, note-la honnêtement avec la grille, puis reviens ici.", bouton: 'Monter à la tribune',
-        intro: [['castel', "La salle est pleine. Ils ont lu le rapport, ils ont vu la rivière, ils ont des questions. C'est votre moment."], ['ravel', "J'ai les deux colonnes sous les yeux. Pour une fois, je regarde les deux."]],
-        outro: [['castel', "Le vote est terminé. Quoi que disent les chiffres ce soir, cette maison ne se regardera plus jamais sur un seul axe."], ['odile', "Venez pêcher dimanche. L'eau est froide, mais elle est claire."]],
+        intro: [['castel', "La salle est pleine. Ils ont lu le rapport, ils ont vu la rivière, ils ont des questions. C'est votre moment."], ['ravel', "J'ai les deux colonnes sous les yeux. Pour une fois, je regarde les deux."],
+          { selon: 'soutenabilite', dit: [['castel', "Cinq ans pour réduire l'impact de chaque tonne. C'est prudent. On vous demandera si c'est assez."], ['ravel', "Le nouveau modèle est dans le dossier. C'est moi qui l'ai défendu. Qui l'aurait cru ?"], ['samia', "Deux cents familles sont dans la salle. Elles savent ce que vous proposez. Parlez-leur d'abord."]] }],
+        outro: [['castel', "Le vote est terminé. Quoi que disent les chiffres ce soir, cette maison ne se regardera plus jamais sur un seul axe."], { selon: 'soutenabilite', dit: [['odile', "L'eau est un peu plus claire. Un peu. Revenez me voir l'an prochain."], ['odile', "Venez pêcher dimanche. L'eau est froide, mais elle est claire."], ['samia', "L'usine fermera au printemps. On a obtenu deux ans de salaire et des formations. La rivière ira mieux. Nous, il faudra du temps."]] }],
         prix: ['La canne à pêche', "Le 13 janvier : **définis, illustre, discute une limite**. Trois gestes, à chaque question."] },
     ],
   };
