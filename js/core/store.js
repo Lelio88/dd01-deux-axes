@@ -15,7 +15,7 @@
   const DAY = 86400000;
   const DELAY = [0, 1, 3, 5, 7];
   const GOOD = 0.75;
-  const defaults = () => ({ version: 1, read: {}, q: {}, w: {}, ex: {}, used: {}, exams: [], draft: null, theme: null });
+  const defaults = () => ({ version: 1, camp: {}, read: {}, q: {}, w: {}, ex: {}, used: {}, exams: [], draft: null, theme: null });
   const isObject = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
   const same = (model, value) => (Array.isArray(model) ? Array.isArray(value) : isObject(model) ? isObject(value) : model === null || typeof model === typeof value);
 

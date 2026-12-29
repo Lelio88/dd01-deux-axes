@@ -1,0 +1,42 @@
+/* monde.css — « Les Papeteries du Val » : la carte est la rivière, de la source à la mer. */
+:root {
+  --j-titre: var(--titre); --j-texte: var(--texte); --j-rond: 0.7rem; --j-rond-grand: 1rem; --j-barre: 3.5rem;
+  --j-fond: var(--fond); --j-carte: var(--feuille); --j-creux: var(--creux); --j-ligne: var(--ligne); --j-encre: var(--encre); --j-encre-2: var(--encre-2);
+  --j-accent: #00705a; --j-accent-txt: #fff; --j-vif: #ffdf6b; --j-focus: var(--accent); --j-etoile: #8a6200; --j-mal: #ff8d72;
+  --j-hud: #0d2f2a; --j-hud-txt: #fff; --j-ok: var(--ok-fond); --j-ko: var(--ko-fond); --eau: #5fb3c6;
+}
+[data-theme="nuit"] { --j-accent: #7fe0c2; --j-accent-txt: #0a1f1c; --j-etoile: #ffdf6b; --j-hud: #04110f; --eau: #1f5f70; }
+.jauge.j-impact { --c-jauge: #74c9ab; }
+.jauge.j-finances { --c-jauge: #a9adff; }
+:is(.affiche, .banniere) h1, :is(.affiche, .banniere) h2 { letter-spacing: -0.03em; }
+.banniere { min-height: 21rem; align-items: center; }
+.chemin { --amp: min(30rem, 52%); }
+.sentier path { stroke-linecap: round; stroke-linejoin: round; }
+.sentier .t1 { stroke: var(--eau); stroke-width: 34; }
+.sentier .t2 { stroke: #d8f1f5; stroke-width: 3; stroke-dasharray: 26 40; opacity: 0.8; }
+.pion { width: 2.6rem; left: calc(var(--amp) * var(--x) / 100 + 0.45rem); top: calc(50% - 4.3rem); pointer-events: none; }
+.et-nom { margin-left: 0.5rem; background: color-mix(in srgb, var(--j-fond) 90%, transparent); }
+.effets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.effet { padding: 0.3rem 0.8rem; border-radius: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.f-impact { background: #74c9ab; color: #0d2f2a; }
+.f-finances { background: #a9adff; color: #15173f; }
+.enseigne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.butin .effets { justify-content: center; margin-top: 0.9rem; }
+.acte { border-top: 0; }
+@media (max-width: 34rem) { .pion { width: 2.1rem; top: calc(50% - 3.6rem); } .sentier .t1 { stroke-width: 20; } }
+@media (prefers-reduced-motion: no-preference) {
+  .onde { animation: onde 5s ease-in-out infinite alternate; }
+  .oiseaux { animation: vol 16s linear infinite alternate; }
+  .fumee { animation: fumee 7s ease-in-out infinite alternate; }
+  .rejet { animation: rejet 2.4s ease-in-out infinite; }
+  .loutre { animation: onde 6s ease-in-out infinite alternate; }
+  .lampe { animation: rejet 5s ease-in-out infinite; }
+  .sentier .t2 { animation: courant 2.6s linear infinite; }
+  .pion svg { animation: tangue 2.4s ease-in-out infinite alternate; }
+  @keyframes onde { to { transform: translateX(34px); } }
+  @keyframes vol { to { transform: translate(150px, -30px); } }
+  @keyframes fumee { to { transform: translate(30px, -16px) scale(1.04); } }
+  @keyframes rejet { 50% { opacity: 0.5; } }
+  @keyframes courant { to { stroke-dashoffset: -66; } }
+  @keyframes tangue { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+}

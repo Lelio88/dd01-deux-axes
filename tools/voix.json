@@ -1,0 +1,7 @@
+{
+ "castel": { "voix": "fr-FR-VivienneMultilingualNeural", "debit": "+0%", "hauteur": "+0Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
+ "ravel": { "voix": "fr-FR-HenriNeural", "debit": "+2%", "hauteur": "-8Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
+ "odile": { "voix": "fr-CA-SylvieNeural", "debit": "-8%", "hauteur": "-10Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
+ "samia": { "voix": "fr-FR-DeniseNeural", "debit": "+4%", "hauteur": "+0Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
+ "vernis": { "voix": "fr-FR-RemyMultilingualNeural", "debit": "+12%", "hauteur": "+12Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" }
+}

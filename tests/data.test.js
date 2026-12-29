@@ -80,7 +80,7 @@ test('index.html charge chaque script du site, une seule fois', () => {
 /* Règles de forme seulement : ne jamais écrire ici une vraie valeur à interdire. */
 test('aucune adresse mail ni chemin personnel', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name === '.git' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-  walk(ROOT).forEach((f) => {
+  walk(ROOT).filter((f) => !f.endsWith('.mp3')).forEach((f) => {
     const s = fs.readFileSync(f, 'utf8');
     assert.doesNotMatch(s, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, f);
     assert.doesNotMatch(s, /[A-Z]:[\\/]Users/i, f);

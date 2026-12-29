@@ -73,7 +73,7 @@
     const [title, why, href] = nextStep();
     const material = DD.cours.filter((c) => S.axes(c.id).material).length;
     const last = S.state.exams[S.state.exams.length - 1];
-    append(view, [
+    append(view, [DD.jeu.banniere(),
       h('div', { class: 'hero' },
         h('header', { class: 'hero-text' }, h('h1', null, 'DD01, sur deux axes'),
           h('p', { class: 'count' }, h('strong', null, big), ' ' + small),
